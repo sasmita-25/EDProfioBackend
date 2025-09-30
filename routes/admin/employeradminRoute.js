@@ -73,4 +73,10 @@ employeradminRoute.put('/updateemployeradmin/:id', dynamicUploadMiddleware, empl
 
 // employeradminRoute.get('/fetchsubunitjobs/:applicantId', employeradminController.getJobsByApplicant);
 employeradminRoute.get('/getjobsbyorg/:employerAdminId', employeradminController.getJobsByEmployerAdmin);
+
+
+
+
+
+
 module.exports = employeradminRoute;

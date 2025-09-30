@@ -1,6 +1,8 @@
 const Admin = require('../../models/adminloginschema');
 const bcrypt = require('bcrypt');
 const EmployerAdmin = require('../../models/employeradminSchema');
+const EmployeeSchema = require("../../models/employeeschema")
+const EmployerSchema = require("../../models/employerSchema")
 exports.getAllEmployerAdmins = async (req, res) => {
   try {
     // Fetch all documents
@@ -96,3 +98,60 @@ exports.adminLogin = async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 };
+
+
+exports.deleteCandidate = async (req, res) => {
+  try {
+    const { candidateId } = req.params;
+    console.log("candidateId:", candidateId);
+
+    const empData = await EmployeeSchema.findByIdAndDelete(candidateId);
+
+    if (!empData) {
+      return res.status(404).json({
+        success: false,
+        message: "Candidate not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Candidate deleted successfully",
+    });
+  } catch (err) {
+    console.error("Error in deleting the candidate:", err);
+    return res.status(500).json({
+      success: false,
+      message: "Server error while deleting candidate",
+      error: err.message,
+    });
+  }
+};
+
+exports.deleteEmployee = async (req,res) => {
+  try{
+    const {employeeId} = req.params;
+    console.log('employeeId:', employeeId)
+
+    const empData = await EmployerSchema.findByIdAndDelete(employeeId);
+    if(!empData){
+      return res.status(404).json({
+        success: false,
+        message: "Employee not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Employee deleted successfully",
+    });
+
+    } catch (err) {
+    console.error("Error in deleting the employee:", err);
+    return res.status(500).json({
+      success: false,
+      message: "Server error while deleting candidate",
+      error: err.message,
+    });
+  }
+}

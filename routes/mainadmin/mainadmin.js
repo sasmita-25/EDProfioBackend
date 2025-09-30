@@ -44,5 +44,8 @@ mainadminRoute.post('/adminlogin', adminlogincontroller.adminLogin);
 mainadminRoute.post("/createemployeebanner", upload.fields([{ name: 'image', maxCount: 1 }]), employeebanner.employeecreatebanner);
 mainadminRoute.get('/fetchemployeebanner', employeebanner.getemployeeBanners);
 
+mainadminRoute.delete('/deletecandidate/:candidateId', adminlogincontroller.deleteCandidate);
+mainadminRoute.delete('/deleteemployer/:employeeId', adminlogincontroller.deleteEmployee)
+
 // employeradminRoute.get();
 module.exports = mainadminRoute;

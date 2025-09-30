@@ -7,7 +7,7 @@ const dbConnect = () => {
   mongoose
     .connect(
     
-   `mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@cluster0.k58nsfl.mongodb.net/${MONGO_DATABASE_NAME}`    
+   `mongodb+srv://${MONGO_USERNAME}:${MONGO_PASSWORD}@cluster0.p24ua6l.mongodb.net/${MONGO_DATABASE_NAME}`   
       , {
       serverSelectionTimeoutMS: 30000, 
       socketTimeoutMS: 45000, 
